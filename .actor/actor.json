@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "github-developer-leads-email-scraper",
+    "title": "GitHub Developer Leads & Email Scraper (API-Only)",
+    "description": "Fast, browserless GitHub developer lead and email scraper powered by the public GitHub REST API. Extract verified public profile emails, non-noreply commit emails, social links, company, location, hireable status, and developer metrics from repository contributors, stargazers, or targeted user search.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,97 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "username": { "type": "string" },
+            "name": { "type": ["string", "null"] },
+            "email": { "type": ["string", "null"] },
+            "emailSource": { "type": ["string", "null"] },
+            "profileEmail": { "type": ["string", "null"] },
+            "commitEmail": { "type": ["string", "null"] },
+            "allEmails": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "company": { "type": ["string", "null"] },
+            "companyDomain": { "type": ["string", "null"] },
+            "location": { "type": ["string", "null"] },
+            "bio": { "type": ["string", "null"] },
+            "blog": { "type": ["string", "null"] },
+            "twitterUsername": { "type": ["string", "null"] },
+            "twitterUrl": { "type": ["string", "null"] },
+            "linkedinUrl": { "type": ["string", "null"] },
+            "socialLinks": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "hireable": { "type": ["boolean", "null"] },
+            "followers": { "type": "integer" },
+            "following": { "type": "integer" },
+            "publicRepos": { "type": "integer" },
+            "publicGists": { "type": "integer" },
+            "contributions": { "type": ["integer", "null"] },
+            "accountType": { "type": "string" },
+            "createdAt": { "type": ["string", "null"] },
+            "updatedAt": { "type": ["string", "null"] },
+            "profileUrl": { "type": "string" },
+            "avatarUrl": { "type": ["string", "null"] },
+            "sourceMode": { "type": "string" },
+            "sourceRepo": { "type": ["string", "null"] },
+            "scrapedAt": { "type": "string" }
+        },
+        "required": [
+            "username",
+            "profileUrl",
+            "followers",
+            "publicRepos",
+            "sourceMode",
+            "scrapedAt"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "GitHub Developer Leads",
+            "transformation": {
+                "fields": [
+                    "username",
+                    "name",
+                    "email",
+                    "emailSource",
+                    "company",
+                    "location",
+                    "hireable",
+                    "followers",
+                    "publicRepos",
+                    "contributions",
+                    "twitterUrl",
+                    "linkedinUrl",
+                    "blog",
+                    "sourceRepo",
+                    "profileUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "username": { "label": "Username", "format": "text" },
+                    "name": { "label": "Name", "format": "text" },
+                    "email": { "label": "Primary Email", "format": "text" },
+                    "emailSource": { "label": "Email Source", "format": "text" },
+                    "company": { "label": "Company", "format": "text" },
+                    "location": { "label": "Location", "format": "text" },
+                    "hireable": { "label": "Hireable", "format": "boolean" },
+                    "followers": { "label": "Followers", "format": "number" },
+                    "publicRepos": { "label": "Public Repos", "format": "number" },
+                    "contributions": { "label": "Contributions", "format": "number" },
+                    "twitterUrl": { "label": "X / Twitter", "format": "link" },
+                    "linkedinUrl": { "label": "LinkedIn", "format": "link" },
+                    "blog": { "label": "Website / Blog", "format": "link" },
+                    "sourceRepo": { "label": "Source Repo", "format": "text" },
+                    "profileUrl": { "label": "GitHub Profile", "format": "link" }
+                }
+            }
+        }
+    }
+}

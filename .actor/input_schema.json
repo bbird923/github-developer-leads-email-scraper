@@ -1,0 +1,122 @@
+{
+    "title": "GitHub Developer Leads & Email Scraper Input",
+    "description": "Extract developer contact leads, public emails, commit emails, social profiles, and technical signals from GitHub repositories or user search without a browser.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "mode": {
+            "title": "Scraping Mode",
+            "type": "string",
+            "description": "Choose how to discover developers: repository contributors & recent committers, GitHub user search, or repository stargazers.",
+            "enum": [
+                "repo_contributors",
+                "search_users",
+                "repo_stargazers"
+            ],
+            "enumTitles": [
+                "Repository Contributors & Recent Committers",
+                "GitHub User Search (Keywords / Language / Location)",
+                "Repository Stargazers"
+            ],
+            "default": "repo_contributors",
+            "prefill": "repo_contributors",
+            "editor": "select"
+        },
+        "repositories": {
+            "title": "GitHub Repositories",
+            "type": "array",
+            "description": "List of repositories in 'owner/repo' format or full GitHub URLs. Used in 'repo_contributors' and 'repo_stargazers' modes.",
+            "items": {
+                "type": "string"
+            },
+            "default": [
+                "fastapi/fastapi"
+            ],
+            "prefill": [
+                "fastapi/fastapi"
+            ],
+            "editor": "stringList"
+        },
+        "searchQuery": {
+            "title": "Search Keywords",
+            "type": "string",
+            "description": "Free-text keywords or GitHub search qualifiers for 'search_users' mode (e.g. 'machine learning', 'rust engineer', 'founder').",
+            "default": "",
+            "prefill": "",
+            "editor": "textfield"
+        },
+        "language": {
+            "title": "Programming Language Filter",
+            "type": "string",
+            "description": "Optional programming language filter for 'search_users' mode (e.g. 'python', 'typescript', 'rust', 'go').",
+            "default": "",
+            "prefill": "",
+            "editor": "textfield"
+        },
+        "location": {
+            "title": "Location Filter",
+            "type": "string",
+            "description": "Optional city, state, or country filter for 'search_users' mode (e.g. 'San Francisco', 'London', 'Berlin').",
+            "default": "",
+            "prefill": "",
+            "editor": "textfield"
+        },
+        "minFollowers": {
+            "title": "Minimum Followers",
+            "type": "integer",
+            "description": "Minimum follower count filter. Applied in 'search_users' query and as a post-filter in all modes.",
+            "default": 0,
+            "prefill": 0,
+            "minimum": 0,
+            "maximum": 1000000
+        },
+        "maxLeads": {
+            "title": "Maximum Developer Leads",
+            "type": "integer",
+            "description": "Maximum number of unique developer leads to output. Without a GitHub token, keep this at 10-25 to stay safely within the 60 req/hr unauthenticated GitHub API limit.",
+            "default": 15,
+            "prefill": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "onlyWithEmail": {
+            "title": "Only Return Developers With a Real Email",
+            "type": "boolean",
+            "description": "When enabled, skip developers who have neither a public profile email nor a non-noreply public commit email.",
+            "default": false,
+            "prefill": false
+        },
+        "includeCommitEmails": {
+            "title": "Extract Public Commit Emails",
+            "type": "boolean",
+            "description": "Inspect recent repository commits and public PushEvent payloads to discover non-noreply author emails when profile email is empty or differs.",
+            "default": true,
+            "prefill": true
+        },
+        "includeRecentCommitters": {
+            "title": "Include Recent Committers (Contributors Mode)",
+            "type": "boolean",
+            "description": "In 'repo_contributors' mode, also include authors from the latest repository commits in addition to top contributors.",
+            "default": true,
+            "prefill": true
+        },
+        "githubToken": {
+            "title": "GitHub Personal Access Token (Optional)",
+            "type": "string",
+            "description": "Optional GitHub PAT (classic or fine-grained, public read only) to raise GitHub API quota from 60 req/hr to 5,000 req/hr for large runs.",
+            "default": "",
+            "isSecret": true,
+            "editor": "textfield"
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrent Requests",
+            "type": "integer",
+            "description": "Maximum concurrent GitHub API requests. Automatically capped at 3 when running without a token to prevent rate-limit spikes.",
+            "default": 3,
+            "prefill": 3,
+            "minimum": 1,
+            "maximum": 10
+        }
+    },
+    "required": []
+}

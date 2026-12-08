@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+apify_storage/
+storage/
+.env
+.pytest_cache/
+*.egg-info/
+dist/
+build/
