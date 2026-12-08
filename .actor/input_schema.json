@@ -104,7 +104,6 @@
             "title": "GitHub Personal Access Token (Optional)",
             "type": "string",
             "description": "Optional GitHub PAT (classic or fine-grained, public read only) to raise GitHub API quota from 60 req/hr to 5,000 req/hr for large runs.",
-            "default": "",
             "isSecret": true,
             "editor": "textfield"
         },
