@@ -1,0 +1,18 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "GitHub Developer Leads & Email Scraper Output",
+    "description": "Enriched GitHub developer lead profiles with public and commit emails, company, location, social links, and follower metrics.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "GitHub Developer Leads Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary Metrics",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}
